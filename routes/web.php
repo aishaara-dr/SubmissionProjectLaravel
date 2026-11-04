@@ -3,6 +3,10 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProdukController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\JurusanController;
+
+Route::get('/jurusan', [JurusanController::class, 'index']);
+Route::get('/jurusan/{id}', [JurusanController::class, 'show']);
 
 Route::resource('produk', ProdukController::class); // 7 route CRUD sekaligus
 
