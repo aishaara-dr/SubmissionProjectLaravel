@@ -4,7 +4,15 @@ use App\Http\Controllers\ProdukController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\JurusanController;
 use App\Http\Controllers\MataKuliahController;
+use App\Http\Controllers\BarangController;
+use App\Http\Controllers\BukuController;
 use Illuminate\Support\Facades\Route;
+
+Route::get('/buku', [BukuController::class, 'index']);
+
+Route::get('/buku/create', [BukuController::class, 'create']);
+
+Route::post('/buku', [BukuController::class, 'store']);
 
 Route::get('/matakuliah', [MataKuliahController::class, 'index'])
     ->name('matakuliah.index');
