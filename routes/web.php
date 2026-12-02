@@ -2,11 +2,19 @@
 
 use App\Http\Controllers\ProdukController;
 use App\Http\Controllers\ProductController;
-use App\Http\Controllers\JurusanController;
 use App\Http\Controllers\MataKuliahController;
 use App\Http\Controllers\BarangController;
 use App\Http\Controllers\BukuController;
+use App\Http\Controllers\JurusanController;
 use Illuminate\Support\Facades\Route;
+
+Route::get('/jurusan/{jurusan}/edit',
+    [JurusanController::class, 'edit'])
+    ->name('jurusan.edit');
+    
+Route::put('/jurusan/{jurusan}',
+    [JurusanController::class, 'update'])
+    ->name('jurusan.update');
 
 Route::get('/buku', [BukuController::class, 'index']);
 
